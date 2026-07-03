@@ -1,0 +1,80 @@
+# Compiled class files
+*.class
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Node.js / npm / pnpm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# IDE - IntelliJ IDEA / Eclipse / VS Code
+.idea/
+*.iws
+*.iml
+*.ipr
+.settings/
+.project
+.classpath
+.vscode/
+.factorypath
+.apt_generated/
+.springBeans/
+.sts4-cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# Test outputs
+/test-output/
+/test-results/
+
+# Local env files
+.env
+.env.local
+backend/src/main/resources/application-dev.yml
+
+# CodeBuddy plans and internal state
+.codebuddy/
+
+# Local test output artifacts
+jar-contents.txt
+test_*.txt
+

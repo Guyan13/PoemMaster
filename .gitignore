@@ -1,0 +1,34 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Maven
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# HBuilderX
+unpackage/
+.hbuilderx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+*.jar
+*.war
+
+# Logs
+logs/
+*.log
+
+# Env
+.env
+.env.local
+*.local

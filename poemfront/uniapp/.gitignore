@@ -1,0 +1,30 @@
+# uni-app / HBuilderX build output
+unpackage/
+.hbuilderx/launch.json.bak
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Runtime / temp
+tmp/
+temp/
+.cache/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files
+.env
+.env.*
+!.env.example

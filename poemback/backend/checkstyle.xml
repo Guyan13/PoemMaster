@@ -1,0 +1,263 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+  Checkstyle 配置 for Poemaster Backend
+  目标：平替 P3C 核心规则集，覆盖命名、格式、复杂度、基础编码规范。
+  缺口（Checkstyle 无法覆盖，需 Code Review 人工补齐）：
+    - ThreadLocal 必须 remove
+    - 集合初始化必须指定容量
+    - SimpleDateFormat 线程安全
+    - equals/hashCode 成对重写
+  适配：Java 17, Spring Boot, Lombok, MyBatis Plus
+-->
+<module name="Checker">
+
+    <!-- 编码与换行 -->
+    <property name="charset" value="UTF-8"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- 禁止 Tab 字符 -->
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!-- 行长度限制：120 字符（P3C 建议值） -->
+    <module name="LineLength">
+        <property name="max" value="120"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
+    </module>
+
+    <!-- 过滤 @SuppressWarnings("checkstyle:...") -->
+    <module name="SuppressWarningsFilter"/>
+
+    <module name="TreeWalker">
+        <!-- 支持 @SuppressWarnings -->
+        <module name="SuppressWarningsHolder"/>
+
+        <!-- ========== 命名规范（对齐 P3C） ========== -->
+
+        <!-- 抽象类名必须以 Abstract 开头 -->
+        <module name="AbstractClassName">
+            <property name="format" value="^Abstract[A-Z][a-zA-Z0-9]*$"/>
+            <property name="ignoreModifier" value="false"/>
+            <property name="ignoreName" value="false"/>
+        </module>
+
+        <!-- 类名：UpperCamelCase -->
+        <module name="TypeName">
+            <property name="format" value="^[A-Z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="类名 ''{0}'' 必须符合 UpperCamelCase 规范。"/>
+        </module>
+
+        <!-- 接口名：UpperCamelCase（允许以 I 开头，兼容旧代码） -->
+        <module name="InterfaceTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$|([A-Z][a-zA-Z0-9]*[T]$)"/>
+        </module>
+
+        <!-- 方法名：lowerCamelCase -->
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="方法名 ''{0}'' 必须符合 lowerCamelCase 规范。"/>
+        </module>
+
+        <!-- 成员变量名：lowerCamelCase -->
+        <module name="MemberName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="成员变量 ''{0}'' 必须符合 lowerCamelCase 规范。"/>
+        </module>
+
+        <!-- 参数名：lowerCamelCase -->
+        <module name="ParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="参数 ''{0}'' 必须符合 lowerCamelCase 规范。"/>
+        </module>
+
+        <!-- 局部变量名：lowerCamelCase -->
+        <module name="LocalVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="局部变量 ''{0}'' 必须符合 lowerCamelCase 规范。"/>
+        </module>
+
+        <!-- 常量：UPPER_SNAKE_CASE -->
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9_]*$"/>
+            <message key="name.invalidPattern"
+                     value="常量 ''{0}'' 必须符合 UPPER_SNAKE_CASE 规范。"/>
+        </module>
+
+        <!-- 类型参数名：单个大写字母 -->
+        <module name="ClassTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$"/>
+        </module>
+        <module name="MethodTypeParameterName">
+            <property name="format" value="(^[A-Z][0-9]?)$"/>
+        </module>
+
+        <!-- ========== 代码格式（对齐 P3C） ========== -->
+
+        <!-- 缩进：4 空格 -->
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="braceAdjustment" value="0"/>
+            <property name="caseIndent" value="4"/>
+            <property name="throwsIndent" value="4"/>
+            <property name="lineWrappingIndentation" value="4"/>
+            <property name="arrayInitIndent" value="4"/>
+        </module>
+
+        <!-- 大括号：行尾风格（K&R / eol） -->
+        <module name="LeftCurly">
+            <property name="option" value="eol"/>
+        </module>
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+        </module>
+        <module name="NeedBraces">
+            <property name="allowSingleLineStatement" value="false"/>
+        </module>
+
+        <!-- 空块：允许 catch 中为空，但需注释说明 -->
+        <module name="EmptyBlock">
+            <property name="option" value="TEXT"/>
+        </module>
+
+        <!-- 禁止多余空行 -->
+        <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+            <property name="allowMultipleEmptyLines" value="false"/>
+            <property name="allowMultipleEmptyLinesInsideClassMembers" value="false"/>
+        </module>
+
+        <!-- 空白符规范 -->
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+            <property name="allowEmptyLambdas" value="true"/>
+            <property name="allowEmptyCatches" value="true"/>
+        </module>
+        <module name="NoWhitespaceBefore">
+            <!-- DOT 已移除：Spring Security 链式调用（.csrf().disable()）允许 DOT 前换行 -->
+            <property name="tokens" value="COMMA, SEMI, POST_INC, POST_DEC"/>
+        </module>
+        <module name="NoWhitespaceAfter">
+            <property name="tokens" value="DOT, ARRAY_DECLARATOR, UNARY_MINUS, UNARY_PLUS"/>
+        </module>
+        <module name="SingleSpaceSeparator"/>
+
+        <!-- ========== Import 规范（对齐 P3C） ========== -->
+
+        <!-- 禁止星号导入 -->
+        <module name="AvoidStarImport"/>
+
+        <!-- 禁止冗余导入 -->
+        <module name="RedundantImport"/>
+
+        <!-- 禁止未使用导入 -->
+        <module name="UnusedImports"/>
+
+        <!-- import 顺序：java, javax, org, com, 其他，静态导入 -->
+        <module name="CustomImportOrder">
+            <property name="customImportOrderRules"
+                      value="STATIC###STANDARD_JAVA_PACKAGE###SPECIAL_IMPORTS###THIRD_PARTY_PACKAGE"/>
+            <property name="specialImportsRegExp" value="^org\."/>
+            <property name="thirdPartyPackageRegExp" value="^com\."/>
+            <property name="sortImportsInGroupAlphabetically" value="true"/>
+            <property name="separateLineBetweenGroups" value="true"/>
+        </module>
+
+        <!-- ========== 复杂度限制（对齐 P3C） ========== -->
+
+        <!-- 方法长度 <= 80 行 -->
+        <module name="MethodLength">
+            <property name="max" value="80"/>
+        </module>
+
+        <!-- 参数数量 <= 5 -->
+        <module name="ParameterNumber">
+            <property name="max" value="5"/>
+            <property name="ignoreOverriddenMethods" value="true"/>
+        </module>
+
+        <!-- 类数据成员数量 <= 20（宽松） -->
+        <module name="ClassDataAbstractionCoupling">
+            <property name="max" value="20"/>
+        </module>
+
+        <!-- 方法数量 <= 50（宽松） -->
+        <module name="ClassFanOutComplexity">
+            <property name="max" value="50"/>
+        </module>
+
+        <!-- 圈复杂度 <= 10 -->
+        <module name="CyclomaticComplexity">
+            <property name="max" value="10"/>
+        </module>
+
+        <!-- ========== 编码安全与质量（基础） ========== -->
+
+        <!-- 禁止魔法数字（豁免 -1, 0, 1, 2） -->
+        <module name="MagicNumber">
+            <property name="ignoreNumbers" value="-1, 0, 1, 2"/>
+            <property name="ignoreHashCodeMethod" value="true"/>
+            <property name="ignoreAnnotation" value="true"/>
+        </module>
+
+        <!-- 禁止空 catch 块（无注释） -->
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="expected|ignore"/>
+        </module>
+
+        <!-- 禁止内部赋值 -->
+        <module name="InnerAssignment"/>
+
+        <!-- 禁止双重否定布尔比较 -->
+        <module name="SimplifyBooleanExpression"/>
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- 字符串比较必须用 equals -->
+        <module name="StringLiteralEquality"/>
+
+        <!-- 禁止public构造器中非final字段赋值（基础检查） -->
+        <module name="OneStatementPerLine"/>
+
+        <!-- 变量声明与使用距离 -->
+        <module name="VariableDeclarationUsageDistance">
+            <property name="allowedDistance" value="3"/>
+        </module>
+
+        <!-- 修饰符顺序 -->
+        <module name="ModifierOrder"/>
+
+        <!-- 禁止冗余修饰符 -->
+        <module name="RedundantModifier"/>
+
+        <!-- 显式初始化默认值（如 int i = 0）可选告警 -->
+        <module name="ExplicitInitialization"/>
+
+        <!--
+          ========== Javadoc 规则 ==========
+          注：Checkstyle 10.x 的 JavadocType/JavadocMethod 配置与早期版本差异较大，
+          且项目大量使用 Lombok + Spring 注解，易产生误报。
+          当前策略：暂不启用 Javadoc 强制检查，依赖 Code Review 人工把控。
+          后续可在 suppressions.xml 精细豁免后重新启用。
+        -->
+
+        <!-- 禁止行内换行（特定 token） -->
+        <module name="NoLineWrap"/>
+
+    </module> <!-- TreeWalker -->
+
+    <!-- ========== 文件级检查 ========== -->
+
+    <!-- 文件末尾换行 -->
+    <module name="NewlineAtEndOfFile"/>
+
+</module>

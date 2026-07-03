@@ -1,0 +1,80 @@
+spring:
+  datasource:
+    url: ${PG_URL:jdbc:postgresql://localhost:5432/poemaster}
+    username: ${PG_USER:poemaster}
+    password: ${PG_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    database: ${REDIS_DB:0}
+    password: ${REDIS_PASSWORD:}
+  mybatis-plus:
+
+poemaster:
+  mock:
+    enabled: false
+  jwt:
+    secret: ${JWT_SECRET:PoemasterECS2026JwtSecretKeyProdEnv32}
+    expiration: 86400000
+  oss:
+    endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
+    bucket: ${OSS_BUCKET:poemaster-prod}
+    access-key-id: ${OSS_ACCESS_KEY_ID}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET}
+    expire-minutes: 5
+  cors:
+    allowed-origins: ${POEMASTER_CORS_ALLOWED_ORIGINS:http://localhost:8080,http://10.0.2.2:8080,http://localhost:5173,http://localhost:3000}
+  rate-limit:
+    enabled: true
+    capacity: 20
+    duration-minutes: 1
+    paths:
+      - /api/v1/auth/login
+      - /api/v1/auth/register
+      - /api/v1/auth/sms-code
+  ai:
+    api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    model: ${AI_MODEL:qwen-plus}
+    enabled: ${AI_ENABLED:true}
+    connect-timeout-ms: 10000
+    read-timeout-ms: 60000
+    max-tokens: 900
+    enable-thinking: false
+    image:
+      api-key: ${IMAGE_API_KEY:${AI_API_KEY:}}
+      endpoint: ${IMAGE_BASE_URL:https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis}
+      task-endpoint: ${IMAGE_TASK_BASE_URL:https://dashscope.aliyuncs.com/api/v1/tasks}
+      model: ${IMAGE_MODEL:wanx2.1-t2i-turbo}
+      enabled: ${IMAGE_ENABLED:true}
+      timeout-ms: 120000
+      poll-interval-ms: 2500
+
+logging:
+  level:
+    com.poemaster: INFO
+    org.springframework.security: WARN
+  file:
+    name: /opt/poemaster/logs/poemaster-backend.log
+  logback:
+    rollingpolicy:
+      max-file-size: 100MB
+      max-history: 30
+      total-size-cap: 3GB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name:poemaster-backend}

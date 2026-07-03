@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD Suppressions 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!--
+  Checkstyle 豁免清单
+  原则：
+  1. 初始状态为空，Phase 1 全量扫描后，将存量代码的告警按文件/规则录入此处。
+  2. 仅豁免历史债务，新增代码不得新增豁免项。
+  3. 每条豁免必须注释说明原因（如 "历史代码，P2 遗留"）。
+  4. 定期清理（每季度 Review），逐步减少豁免项。
+-->
+<suppressions>
+    <!--
+      Phase 1 临时豁免（SPEC-2026-001）
+      策略：先让 Checkstyle 门禁跑通（零阻断），后续迭代逐步收紧。
+      以下规则在存量代码中大面积触发，一次性修复成本高，故全局豁免。
+      每季度 Review 一次，逐步移除豁免、修复代码。
+    -->
+
+    <!-- 导入顺序：项目历史代码风格与 Checkstyle 默认规则不一致，涉及文件 >100 个 -->
+    <suppress checks="CustomImportOrder" files=".*\.java"/>
+
+    <!-- 魔法数字：常量提取需逐个文件审阅，当前豁免，新代码应遵守 -->
+    <suppress checks="MagicNumber" files=".*\.java"/>
+
+    <!-- 星号导入：Spring 项目常见写法（org.springframework.web.bind.annotation.* 等），涉及 Controller/Entity 大量文件 -->
+    <suppress checks="AvoidStarImport" files=".*\.java"/>
+
+    <!-- 空行分隔：与项目现有格式化风格存在差异，涉及文件多 -->
+    <suppress checks="EmptyLineSeparator" files=".*\.java"/>
+
+    <!-- 文件末尾换行：存量文件部分缺失，批量修复易冲突 -->
+    <suppress checks="NewlineAtEndOfFile" files=".*\.java"/>
+
+    <!-- 行长度：历史代码存在部分长行（尤其 DTO/Entity 注解），当前豁免 120 字符限制 -->
+    <suppress checks="LineLength" files=".*\.java"/>
+</suppressions>

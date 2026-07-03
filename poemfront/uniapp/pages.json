@@ -1,0 +1,451 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationBarBackgroundColor": "#F5F0E8",
+        "navigationBarTextStyle": "black",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/register",
+      "style": {
+        "navigationBarTitleText": "注册账号",
+        "navigationBarBackgroundColor": "#F5F0E8",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/login/forgot",
+      "style": {
+        "navigationBarTitleText": "重置密码",
+        "navigationBarBackgroundColor": "#F5F0E8",
+        "navigationBarTextStyle": "black"
+      }
+    },
+    {
+      "path": "pages/error",
+      "style": {
+        "navigationBarTitleText": "页面异常",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "诗达人",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/home/feihualing",
+      "style": {
+        "navigationBarTitleText": "飞花令",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/home/creation",
+      "style": {
+        "navigationBarTitleText": "诗词创作",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/home/guess",
+      "style": {
+        "navigationBarTitleText": "看图猜诗",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/poetry/daily",
+      "style": {
+        "navigationBarTitleText": "每日诗词",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/poetry/list",
+      "style": {
+        "navigationBarTitleText": "诗词库",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/poetry/detail",
+      "style": {
+        "navigationBarTitleText": "诗词详情",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/poetry/search",
+      "style": {
+        "navigationBarTitleText": "诗词搜索",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/index",
+      "style": {
+        "navigationBarTitleText": "诗词大会",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/detail",
+      "style": {
+        "navigationBarTitleText": "赛事详情",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/practice",
+      "style": {
+        "navigationBarTitleText": "模拟训练",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/preliminary",
+      "style": {
+        "navigationBarTitleText": "正式海选",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/ranking",
+      "style": {
+        "navigationBarTitleText": "赛事榜单",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/signup",
+      "style": {
+        "navigationBarTitleText": "报名参赛",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/map/index",
+      "style": {
+        "navigationBarTitleText": "诗词地图",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/map/challenge",
+      "style": {
+        "navigationBarTitleText": "城市挑战",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/map/answer",
+      "style": {
+        "navigationBarTitleText": "答题",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/map/team",
+      "style": {
+        "navigationBarTitleText": "组队管理",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/map/rank",
+      "style": {
+        "navigationBarTitleText": "团队榜单",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/map/free-ticket",
+      "style": {
+        "navigationBarTitleText": "免票专栏",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/level/index",
+      "style": {
+        "navigationBarTitleText": "诗词过级",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/level/exam",
+      "style": {
+        "navigationBarTitleText": "答题",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/level/result",
+      "style": {
+        "navigationBarTitleText": "成绩结果",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/level/review",
+      "style": {
+        "navigationBarTitleText": "复习清单",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/level/history",
+      "style": {
+        "navigationBarTitleText": "考试记录",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/social/index",
+      "style": {
+        "navigationBarTitleText": "互动社区",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/social/post",
+      "style": {
+        "navigationBarTitleText": "发布内容",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/social/detail",
+      "style": {
+        "navigationBarTitleText": "内容详情",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/social/notice",
+      "style": {
+        "navigationBarTitleText": "互动通知",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "个人中心",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/edit",
+      "style": {
+        "navigationBarTitleText": "资料编辑",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/score",
+      "style": {
+        "navigationBarTitleText": "积分明细",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/creation",
+      "style": {
+        "navigationBarTitleText": "我的创作",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/follow",
+      "style": {
+        "navigationBarTitleText": "关注管理",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/favorite",
+      "style": {
+        "navigationBarTitleText": "收藏夹",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/posts",
+      "style": {
+        "navigationBarTitleText": "我的帖子",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/search",
+      "style": {
+        "navigationBarTitleText": "搜索",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/history",
+      "style": {
+        "navigationBarTitleText": "学习记录",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/plan",
+      "style": {
+        "navigationBarTitleText": "学习计划",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/rank",
+      "style": {
+        "navigationBarTitleText": "排行榜",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/achievements",
+      "style": {
+        "navigationBarTitleText": "成就徽章",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/about",
+      "style": {
+        "navigationBarTitleText": "关于我们",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/settings",
+      "style": {
+        "navigationBarTitleText": "设置",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/message/chat",
+      "style": {
+        "navigationBarTitleText": "私信",
+        "navigationBarBackgroundColor": "#4A3B32",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "诗达人",
+    "navigationBarBackgroundColor": "#4A3B32",
+    "backgroundColor": "#F5F0E8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7A6E64",
+    "selectedColor": "#C84A31",
+    "borderStyle": "white",
+    "backgroundColor": "#FFFBF5",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "通关",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/contest/index",
+        "text": "选拔",
+        "iconPath": "static/tab/contest.png",
+        "selectedIconPath": "static/tab/contest-active.png"
+      },
+      {
+        "pagePath": "pages/map/index",
+        "text": "地图",
+        "iconPath": "static/tab/map.png",
+        "selectedIconPath": "static/tab/map-active.png"
+      },
+      {
+        "pagePath": "pages/level/index",
+        "text": "过级",
+        "iconPath": "static/tab/level.png",
+        "selectedIconPath": "static/tab/level-active.png"
+      },
+      {
+        "pagePath": "pages/social/index",
+        "text": "互动",
+        "iconPath": "static/tab/social.png",
+        "selectedIconPath": "static/tab/social-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/tab/profile.png",
+        "selectedIconPath": "static/tab/profile-active.png"
+      }
+    ]
+  },
+	"condition" : { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
+		]
+	}
+}

@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: poemaster-backend
+  profiles:
+    active: dev
+
+poemaster:
+  jwt:
+    secret: ${JWT_SECRET:poemaster-default-secret-key-change-in-production}
+    expiration: 86400000
+  oss:
+    endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
+    bucket: ${OSS_BUCKET:poemaster-dev}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+  ai:
+    api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    model: ${AI_MODEL:qwen3.7-max-2026-05-20}
+    enabled: ${AI_ENABLED:true}
+    connect-timeout-ms: ${AI_CONNECT_TIMEOUT_MS:10000}
+    read-timeout-ms: ${AI_TIMEOUT_MS:60000}
+    max-tokens: ${AI_MAX_TOKENS:900}
+    enable-thinking: ${AI_ENABLE_THINKING:false}
+    image:
+      api-key: ${IMAGE_API_KEY:${AI_IMAGE_API_KEY:${AI_API_KEY:}}}
+      endpoint: ${IMAGE_BASE_URL:${AI_IMAGE_BASE_URL:https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis}}
+      task-endpoint: ${IMAGE_TASK_BASE_URL:${AI_IMAGE_TASK_BASE_URL:https://dashscope.aliyuncs.com/api/v1/tasks}}
+      model: ${IMAGE_MODEL:${AI_IMAGE_MODEL:wanx2.1-t2i-turbo}}
+      size: ${IMAGE_SIZE:${AI_IMAGE_SIZE:1024*1024}}
+      enabled: ${IMAGE_ENABLED:true}
+      timeout-ms: ${IMAGE_TIMEOUT_MS:${AI_IMAGE_TIMEOUT_MS:120000}}
+      poll-interval-ms: ${IMAGE_POLL_INTERVAL_MS:2500}
+
+logging:
+  level:
+    com.poemaster: DEBUG

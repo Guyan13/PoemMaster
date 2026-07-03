@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "username": "poet001",
+    "nickname": "诗词小达人",
+    "phone": "13800138000",
+    "avatarUrl": "",
+    "gender": 1,
+    "birthday": "2000-01-01",
+    "level": 3,
+    "levelType": "professional",
+    "totalPoints": 1280,
+    "status": 1,
+    "createdAt": "2024-01-15T08:00:00Z"
+  }
+]

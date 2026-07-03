@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:sqlite:./example_db.sqlite
+    driver-class-name: org.sqlite.JDBC
+    schema:
+      - classpath:db/user_schema.sql
+      - classpath:db/city_schema.sql
+      - classpath:db/contest_schema.sql
+      - classpath:db/level_textbook_schema.sql
+      - classpath:db/auth_refresh_token_schema.sql
+  flyway:
+    enabled: false
+  mybatis-plus:
+    configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+poemaster:
+  mock:
+    enabled: true

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+unpackage/dist/
+admin/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.log.*
+
+# Local env
+.env
+.env.local
+
+# CodeBuddy
+.codebuddy/

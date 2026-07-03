@@ -1,0 +1,31 @@
+# Pomeback IDE宪法
+
+## 技术栈锁定
+- Spring Boot 3.2.5, Java 17, Maven 3.9+
+- MyBatis-Plus 3.5.5, PostgreSQL 15, Redis 7
+- JWT (jjwt 0.12.3), WebSocket (STOMP)
+
+## 阿里嵩山版强制规约
+1. Service/DAO命名：XxxService / XxxMapper，禁止XxxServiceImpl
+2. 枚举全大写下划线，魔法值必须入枚举
+3. POJO必须写toString，禁止在POJO中写业务逻辑
+4. HashMap初始化必须指定容量
+5. SimpleDateFormat禁止静态变量，用DateTimeFormatter
+6. 表名小写下划线，索引idx_前缀，逻辑删除deleted字段
+7. SELECT必须指定字段，禁止*；IN注意1000条限制；分页必须物理分页
+8. 禁止finally块中使用return；禁止捕获后不处理
+9. SLF4J日志，log.info("用户{}登录", userId)，禁止字符串拼接
+10. 用户输入必须参数化查询；敏感操作日志保存6个月
+
+## 代码生成强制规范
+1. 优先基于现有代码迭代，禁止未经确认覆盖环境变量
+2. 单文件行数≤300行，超出必须拆分
+3. Service层空壳阶段必须抛UnsupportedOperationException("待实现")
+4. 禁止在AGENTS.md写百科全书
+
+## 提交信息格式
+feat: 新增功能
+fix: 修复Bug
+docs: 文档更新
+test: 补充测试
+chore: 工程化调整

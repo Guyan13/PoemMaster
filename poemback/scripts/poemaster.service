@@ -1,0 +1,36 @@
+[Unit]
+Description=Poemaster Backend Service
+After=network.target
+
+[Service]
+Type=simple
+User=poemaster
+Group=poemaster
+
+# 工作目录
+WorkingDirectory=/opt/poemaster
+
+# 加载环境变量
+EnvironmentFile=/opt/poemaster/.env
+
+# JVM 参数（根据服务器内存调整）
+Environment="JAVA_OPTS=-Xms512m -Xmx2g -XX:+UseG1GC -Dspring.profiles.active=prod -Dfile.encoding=UTF-8"
+
+# 启动命令
+ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/poemaster/poemaster-backend-1.0.0.jar
+
+# 停止信号
+ExecStop=/bin/kill -SIGTERM $MAINPID
+
+# 优雅停机等待时间（秒）
+TimeoutStopSec=30
+
+# 自动重启策略
+Restart=on-failure
+RestartSec=5
+
+# 进程标识
+PIDFile=/opt/poemaster/poemaster.pid
+
+[Install]
+WantedBy=multi-user.target
